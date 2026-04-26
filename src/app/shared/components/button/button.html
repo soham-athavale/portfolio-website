@@ -1,0 +1,10 @@
+@if (href) {
+    <a [href]="href" [target]="target" [class]="classes" (click)="onClick()">
+      <ng-content />
+    </a>
+  } @else {
+    <button [type]="type" [class]="classes" [disabled]="disabled" (click)="onClick()">
+        Menu
+      <ng-content />
+    </button>
+  }

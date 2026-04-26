@@ -1,0 +1,40 @@
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  
+  .social-icon:hover {
+    transform: translateY(-3px);
+    color: #fff;
+  }
+  
+  /* Sizes */
+  .size-sm { width: 34px; height: 34px; }
+  .size-sm svg { width: 15px; height: 15px; }
+  
+  .size-md { width: 42px; height: 42px; }
+  .size-md svg { width: 18px; height: 18px; }
+  
+  .size-lg { width: 52px; height: 52px; }
+  .size-lg svg { width: 22px; height: 22px; }
+  
+  /* Platform accents */
+  .platform-github:hover   { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
+  .platform-linkedin:hover { background: rgba(10,102,194,0.2);   border-color: rgba(10,102,194,0.4); color: #0a66c2; }
+  .platform-twitter:hover  { background: rgba(29,161,242,0.2);   border-color: rgba(29,161,242,0.4); color: #1da1f2; }
+  .platform-email:hover    { background: rgba(124,58,237,0.2);   border-color: rgba(124,58,237,0.4); color: #7c3aed; }
+  
+  .social-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: inherit;
+  }

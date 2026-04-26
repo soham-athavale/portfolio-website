@@ -1,0 +1,91 @@
+<div class="section-wrapper about-section">
+
+    <app-section-header
+      title="About Me"
+      subtitle="A passionate engineer who loves turning complex problems into elegant solutions."
+      align="center"
+    >
+      <span tag>WHO I AM</span>
+    </app-section-header>
+  
+    <div class="about-grid">
+  
+      <!-- Left: Visual -->
+      <div class="about-visual">
+        <div class="visual-frame glass-card">
+          <div class="about-avatar">
+            <span class="avatar-letter">S</span>
+          </div>
+          <div class="glow-ring"></div>
+        </div>
+  
+        <div class="about-socials">
+          <app-social-icon platform="github"   [url]="githubUrl"   size="lg" [showLabel]="true" />
+          <app-social-icon platform="linkedin" [url]="linkedinUrl" size="lg" [showLabel]="true" />
+        </div>
+      </div>
+  
+      <!-- Right: Content -->
+      <div class="about-content">
+  
+        <div class="about-intro glass-card">
+          <p>
+            I'm <strong>Soham</strong>, a dedicated Software Engineer with a passion for building
+            <span class="accent">scalable, cloud-native web applications</span>. My core expertise lies
+            in <span class="accent">Angular</span> and modern TypeScript ecosystems, coupled with
+            hands-on experience in <span class="accent">AWS cloud services</span> and DevOps workflows.
+          </p>
+          <p>
+            I thrive at the intersection of clean architecture and exceptional user experience,
+            constantly exploring new technologies to craft solutions that are both technically
+            robust and delightful to use.
+          </p>
+          <p>
+            When I'm not coding, I'm diving into cloud certifications, exploring open-source
+            projects, or sharing knowledge with the developer community.
+          </p>
+        </div>
+  
+        <!-- Highlights -->
+        <div class="highlights-grid">
+          @for (item of highlights; track item) {
+            <div class="highlight-chip">
+              <span class="chip-check">✓</span>
+              {{ item }}
+            </div>
+          }
+        </div>
+  
+        <!-- Stats -->
+        <div class="about-stats">
+          @for (stat of stats; track stat.label) {
+            <div class="stat-card glass-card">
+              <span class="stat-icon">{{ stat.icon }}</span>
+              <span class="stat-value">{{ stat.value }}</span>
+              <span class="stat-label">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+  
+        <!-- CTA -->
+        <div class="about-cta">
+          <app-button
+            variant="primary"
+            size="md"
+            [href]="resumeUrl"
+            target="_blank"
+          >
+            ↓ Download Resume
+          </app-button>
+          <app-button
+            variant="secondary"
+            size="md"
+            [href]="'mailto:soham@email.com'"
+          >
+            Say Hello 👋
+          </app-button>
+        </div>
+  
+      </div>
+    </div>
+  </div>

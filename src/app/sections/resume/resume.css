@@ -1,0 +1,99 @@
+.resume-section { padding: var(--section-padding); }
+
+.resume-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: all 0.3s ease;
+}
+
+.resume-card:hover {
+  border-color: rgba(124,58,237,0.35);
+  box-shadow: 0 20px 60px rgba(124,58,237,0.15);
+}
+
+/* ── Left ── */
+.resume-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.resume-icon {
+  font-size: 3rem;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.25);
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.resume-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 0.3rem;
+}
+
+.resume-sub {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin: 0 0 0.5rem;
+}
+
+.resume-updated {
+  font-size: 0.75rem;
+  color: #475569;
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+}
+
+/* ── Highlights ── */
+.resume-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.83rem;
+  color: #94a3b8;
+}
+
+.h-icon  { font-size: 1.1rem; }
+.h-label { font-weight: 500;  }
+
+/* ── Actions ── */
+.resume-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .resume-highlights { grid-template-columns: repeat(2, 1fr); }
+  .resume-left { flex-direction: column; text-align: center; }
+  .resume-actions { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .resume-card { padding: 1.5rem; }
+  .resume-highlights { grid-template-columns: 1fr; }
+}

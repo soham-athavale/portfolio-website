@@ -1,0 +1,14 @@
+<a [href]="url"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="social-icon"
+  [class]="'social-icon size-' + size + ' platform-' + platform"
+  [attr.aria-label]="label"
+>
+  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path [attr.d]="svgPath" />
+  </svg>
+  @if (showLabel) {
+    <span class="social-label">{{ label }}</span>
+  }
+</a>

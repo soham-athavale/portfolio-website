@@ -1,0 +1,11 @@
+<div class="skill-badge" [attr.data-category]="skill.category">
+    @if (skill.icon) {
+      <span class="skill-icon">{{ skill.icon }}</span>
+    }
+    <span class="skill-name">{{ skill.name }}</span>
+    @if (showProficiency) {
+      <div class="proficiency-bar">
+        <div class="proficiency-fill" [style.width.%]="skill.proficiency"></div>
+      </div>
+    }
+  </div>

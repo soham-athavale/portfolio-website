@@ -1,0 +1,108 @@
+<nav
+  class="navbar"
+  [class.scrolled]="isScrolled"
+  [class.visible]="isVisible"
+  [class.mobile-open]="isMobileOpen"
+>
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <div class="nav-logo" (click)="navigateTo('home')">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-name">Soham</span>
+      <span class="logo-bracket">/&gt;</span>
+    </div>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links">
+      @for (link of navLinks; track link.sectionId) {
+        <li>
+          <button
+            class="nav-link"
+            [class.active]="activeSection === link.sectionId"
+            (click)="navigateTo(link.sectionId)"
+          >
+            {{ link.label }}
+            <span class="link-underline"></span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- Desktop Actions -->
+    <div class="nav-actions">
+      <app-social-icon
+        platform="github"
+        [url]="githubUrl"
+        size="sm"
+        (click)="onSocialClick('github')"
+      />
+      <app-social-icon
+        platform="linkedin"
+        [url]="linkedinUrl"
+        size="sm"
+        (click)="onSocialClick('linkedin')"
+      />
+      <app-button
+        variant="primary"
+        size="sm"
+        [href]="resumeUrl"
+        target="_blank"
+        (clicked)="onResumeClick()"
+      >
+        Resume ↗
+      </app-button>
+    </div>
+
+    <!-- Hamburger -->
+    <button
+      class="hamburger"
+      [class.open]="isMobileOpen"
+      (click)="toggleMobileMenu()"
+      aria-label="Toggle menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="isMobileOpen">
+    <ul class="mobile-links">
+      @for (link of navLinks; track link.sectionId) {
+        <li>
+          <button
+            class="mobile-link"
+            [class.active]="activeSection === link.sectionId"
+            (click)="navigateTo(link.sectionId)"
+          >
+            {{ link.label }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="mobile-actions">
+      <div class="mobile-socials">
+        <app-social-icon platform="github"   [url]="githubUrl"   size="md" />
+        <app-social-icon platform="linkedin" [url]="linkedinUrl" size="md" />
+      </div>
+      <app-button
+        variant="primary"
+        size="md"
+        [fullWidth]="true"
+        [href]="resumeUrl"
+        target="_blank"
+        (clicked)="onResumeClick()"
+      >
+        Download Resume ↗
+      </app-button>
+    </div>
+  </div>
+</nav>
+
+<!-- Overlay -->
+@if (isMobileOpen) {
+  <div class="nav-overlay" (click)="closeMobileMenu()"></div>
+}

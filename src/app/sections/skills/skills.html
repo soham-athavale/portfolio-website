@@ -1,0 +1,46 @@
+<div class="section-wrapper skills-section">
+
+    <app-section-header
+      title="Skills & Technologies"
+      subtitle="Tools and technologies I use to bring ideas to life."
+      align="center"
+    >
+      <span tag>TECH STACK</span>
+    </app-section-header>
+  
+    <!-- Category Filter -->
+    <div class="category-tabs">
+      @for (cat of categories; track cat.key) {
+        <button
+          class="cat-tab"
+          [class.active]="activeCategory === cat.key"
+          (click)="setCategory(cat.key)"
+        >
+          <span class="cat-icon">{{ cat.icon }}</span>
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+  
+    <!-- Skills Grid -->
+    <div class="skills-grid">
+      @for (skill of filteredSkills; track skill.id) {
+        <app-skill-badge [skill]="skill" [showProficiency]="true" />
+      }
+    </div>
+  
+    <!-- Proficiency Legend -->
+    <div class="skills-footer glass-card">
+      <span class="legend-label">Proficiency Scale</span>
+      <div class="legend-bar">
+        <div class="legend-fill"></div>
+      </div>
+      <div class="legend-ticks">
+        <span>Beginner</span>
+        <span>Intermediate</span>
+        <span>Advanced</span>
+        <span>Expert</span>
+      </div>
+    </div>
+  
+  </div>

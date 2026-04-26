@@ -1,0 +1,40 @@
+<div class="project-card" [class.featured]="project.featured">
+    @if (project.featured) {
+      <span class="featured-badge">⭐ Featured</span>
+    }
+  
+    <div class="card-image">
+      @if (project.imageUrl) {
+        <img [src]="project.imageUrl" [alt]="project.title" loading="lazy" />
+      } @else {
+        <div class="image-placeholder">
+          <span class="project-number">0{{ index + 1 }}</span>
+        </div>
+      }
+      <div class="card-overlay"></div>
+    </div>
+  
+    <div class="card-body">
+      <h3 class="project-title">{{ project.title }}</h3>
+      <p class="project-desc">{{ project.description }}</p>
+  
+      <div class="tech-stack">
+        @for (tech of project.techStack; track tech) {
+          <span class="tech-tag">{{ tech }}</span>
+        }
+      </div>
+  
+      <div class="card-actions">
+        @if (project.githubUrl) {
+          <app-button variant="outline" size="sm" [href]="project.githubUrl" target="_blank">
+            GitHub
+          </app-button>
+        }
+        @if (project.liveUrl) {
+          <app-button variant="primary" size="sm" [href]="project.liveUrl" target="_blank">
+            Live Demo
+          </app-button>
+        }
+      </div>
+    </div>
+  </div>

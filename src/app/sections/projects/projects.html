@@ -1,0 +1,33 @@
+<div class="section-wrapper projects-section">
+
+    <app-section-header
+      title="Featured Projects"
+      subtitle="A selection of projects that showcase my technical skills and problem-solving approach."
+      align="center"
+    >
+      <span tag>MY WORK</span>
+    </app-section-header>
+  
+    <div class="projects-grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <app-project-card [project]="project" [index]="i"></app-project-card>
+      }
+    </div>
+  
+    <div class="projects-cta">
+      <p class="cta-text">Want to see more of my work?</p>
+  
+      <a
+        href="https://github.com/soham"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="github-link"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387..." />
+        </svg>
+        View All on GitHub
+      </a>
+    </div>
+  
+  </div>

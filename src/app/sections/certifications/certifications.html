@@ -1,0 +1,41 @@
+<div class="section-wrapper certifications-section">
+
+    <app-section-header
+      title="Certifications"
+      subtitle="Industry-recognized credentials that validate my expertise and commitment to continuous learning."
+      align="center"
+    >
+      <span tag>CREDENTIALS</span>
+    </app-section-header>
+  
+    <div class="certs-grid">
+      @for (cert of certifications; track cert.id) {
+        <div class="cert-card glass-card">
+  
+          <div class="cert-icon">
+            {{ getIssuerIcon(cert.issuer) }}
+          </div>
+  
+          <div class="cert-body">
+            <h3 class="cert-title">{{ cert.title }}</h3>
+            <p class="cert-issuer">{{ cert.issuer }}</p>
+            <span class="cert-date">{{ cert.date }}</span>
+          </div>
+  
+          @if (cert.credentialUrl) {
+            
+              <a [href]="cert.credentialUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-link"
+            >
+              Verify ↗
+            </a>
+          }
+  
+          <div class="cert-glow"></div>
+        </div>
+      }
+    </div>
+  
+  </div>

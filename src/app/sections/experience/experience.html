@@ -1,0 +1,17 @@
+<div class="section-wrapper experience-section">
+
+    <app-section-header
+      title="Work Experience"
+      subtitle="My professional journey and the impact I've created along the way."
+      align="center"
+    >
+      <span tag>EXPERIENCE</span>
+    </app-section-header>
+  
+    <div class="timeline-wrapper">
+      @for (exp of experiences; track exp.id; let last = $last) {
+        <app-timeline-item [experience]="exp" [isLast]="last" />
+      }
+    </div>
+  
+  </div>

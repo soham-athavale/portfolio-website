@@ -1,0 +1,107 @@
+<div class="hero-wrapper">
+
+    <!-- Animated Background -->
+    <div class="hero-bg">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+  
+    <div class="hero-container">
+  
+      <!-- Left Content -->
+      <div class="hero-content">
+  
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Available for opportunities
+        </div>
+  
+        <h1 class="hero-title">
+          Hi, I'm <span class="name-gradient">Soham</span>
+        </h1>
+  
+        <div class="hero-role">
+          <span class="role-prefix">I'm a </span>
+          <span class="role-text">{{ displayedText }}</span>
+          <span class="cursor">|</span>
+        </div>
+  
+        <p class="hero-description">
+          Passionate Software Engineer specializing in
+          <span class="highlight">Angular</span>,
+          <span class="highlight">Cloud Architecture</span>, and
+          <span class="highlight">Scalable Web Applications</span>.
+          I build fast, modern, and user-centric digital experiences.
+        </p>
+  
+        <div class="hero-actions">
+          <app-button variant="primary" size="lg" (clicked)="scrollToContact()">
+            Let's Connect →
+          </app-button>
+          <app-button variant="secondary" size="lg" (clicked)="scrollToProjects()">
+            View My Work
+          </app-button>
+          <app-button
+            variant="outline"
+            size="lg"
+            [href]="resumeUrl"
+            target="_blank"
+            (clicked)="onResumeClick()"
+          >
+            ↓ Resume
+          </app-button>
+        </div>
+  
+        <div class="hero-socials">
+          <span class="socials-label">Find me on</span>
+          <app-social-icon platform="github"   [url]="githubUrl"   size="md" />
+          <app-social-icon platform="linkedin" [url]="linkedinUrl" size="md" />
+        </div>
+  
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">2+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+        </div>
+  
+      </div>
+  
+      <!-- Right Visual -->
+      <div class="hero-visual">
+        <div class="visual-ring ring-1"></div>
+        <div class="visual-ring ring-2"></div>
+        <div class="visual-ring ring-3"></div>
+        <div class="avatar-card glass-card">
+          <div class="avatar-placeholder">
+            <span class="avatar-initials">S</span>
+          </div>
+          <div class="tech-float float-1">Angular</div>
+          <div class="tech-float float-2">AWS</div>
+          <div class="tech-float float-3">Docker</div>
+          <div class="tech-float float-4">TypeScript</div>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  
+  </div>

@@ -1,0 +1,52 @@
+<div class="section-wrapper resume-section">
+
+    <app-section-header
+      title="My Resume"
+      subtitle="A snapshot of my skills, experience, and achievements."
+      align="center"
+    >
+      <span tag>RESUME</span>
+    </app-section-header>
+  
+    <div class="resume-card glass-card">
+  
+      <div class="resume-left">
+        <div class="resume-icon">📄</div>
+        <div class="resume-meta">
+          <h3 class="resume-name">Soham — Software Engineer</h3>
+          <p class="resume-sub">Angular · Cloud · Scalable Web Applications</p>
+          <span class="resume-updated">Last updated: 2025</span>
+        </div>
+      </div>
+  
+      <div class="resume-highlights">
+        @for (item of highlights; track item.label) {
+          <div class="highlight-item">
+            <span class="h-icon">{{ item.icon }}</span>
+            <span class="h-label">{{ item.label }}</span>
+          </div>
+        }
+      </div>
+  
+      <div class="resume-actions">
+        <app-button
+          variant="primary"
+          size="lg"
+          [href]="resumeUrl"
+          target="_blank"
+          (clicked)="onDownload()"
+        >
+          ↓ Download PDF
+        </app-button>
+        <app-button
+          variant="secondary"
+          size="lg"
+          [href]="resumeUrl"
+          target="_blank"
+        >
+          View Online ↗
+        </app-button>
+      </div>
+  
+    </div>
+  </div>

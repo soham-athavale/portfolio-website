@@ -1,0 +1,35 @@
+<div class="timeline-item" [class.last]="isLast">
+    <div class="timeline-marker">
+      <div class="marker-dot"></div>
+      @if (!isLast) {
+        <div class="marker-line"></div>
+      }
+    </div>
+  
+    <div class="timeline-content glass-card">
+      <div class="timeline-header">
+        <div>
+          <h3 class="role">{{ experience.role }}</h3>
+          <span class="company">{{ experience.company }}</span>
+        </div>
+        <span class="duration">{{ experience.duration }}</span>
+      </div>
+  
+      <ul class="points-list">
+        @for (point of experience.points; track point) {
+          <li class="point">
+            <span class="point-bullet">▹</span>
+            {{ point }}
+          </li>
+        }
+      </ul>
+  
+      @if (experience.techUsed && experience.techUsed.length) {
+        <div class="tech-used">
+          @for (tech of experience.techUsed; track tech) {
+            <span class="tech-pill">{{ tech }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>

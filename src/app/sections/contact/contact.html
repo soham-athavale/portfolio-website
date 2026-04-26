@@ -1,0 +1,133 @@
+<div class="section-wrapper contact-section">
+
+    <app-section-header
+      title="Get In Touch"
+      subtitle="Have a project in mind or just want to say hi? My inbox is always open."
+      align="center"
+    >
+      <span tag>CONTACT</span>
+    </app-section-header>
+  
+    <div class="contact-grid">
+  
+      <!-- Left: Info -->
+      <div class="contact-info">
+  
+        <div class="info-intro glass-card">
+          <h3 class="info-title">Let's build something great together</h3>
+          <p class="info-text">
+            Whether you have a project idea, a job opportunity, or just want to connect —
+            I'd love to hear from you. I typically respond within 24 hours.
+          </p>
+        </div>
+  
+        <div class="contact-details">
+          @for (item of contactInfo; track item.label) {
+            <div class="contact-detail-item glass-card">
+              <span class="detail-icon">{{ item.icon }}</span>
+              <div class="detail-body">
+                <span class="detail-label">{{ item.label }}</span>
+                @if (item.href) {
+                  <a [href]="item.href" class="detail-value link">{{ item.value }}</a>
+                } @else {
+                  <span class="detail-value">{{ item.value }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+  
+        <div class="contact-socials">
+          <p class="socials-heading">Connect with me</p>
+          <div class="socials-row">
+            <app-social-icon platform="github"   [url]="githubUrl"   size="lg" [showLabel]="true" />
+            <app-social-icon platform="linkedin" [url]="linkedinUrl" size="lg" [showLabel]="true" />
+          </div>
+        </div>
+  
+      </div>
+  
+      <!-- Right: Form -->
+      <div class="contact-form-wrapper glass-card">
+  
+        @if (isSubmitted) {
+          <div class="success-state">
+            <div class="success-icon">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thanks for reaching out. I'll get back to you soon.</p>
+            <app-button variant="outline" size="md" (clicked)="resetSuccess()">
+              Send Another
+            </app-button>
+          </div>
+        } @else {
+          <form class="contact-form" (ngSubmit)="onSubmit()" #contactFormRef="ngForm">
+  
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Name *</label>
+                <input
+                  id="name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Your full name"
+                  [(ngModel)]="form.name"
+                  name="name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input
+                  id="email"
+                  type="email"
+                  class="form-input"
+                  placeholder="your@email.com"
+                  [(ngModel)]="form.email"
+                  name="email"
+                  required
+                />
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <input
+                id="subject"
+                type="text"
+                class="form-input"
+                placeholder="What's this about?"
+                [(ngModel)]="form.subject"
+                name="subject"
+              />
+            </div>
+  
+            <div class="form-group">
+              <label class="form-label" for="message">Message *</label>
+              <textarea
+                id="message"
+                class="form-input form-textarea"
+                placeholder="Tell me about your project or opportunity..."
+                [(ngModel)]="form.message"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+  
+            <app-button
+              type="submit"
+              variant="primary"
+              size="lg"
+              [fullWidth]="true"
+              [disabled]="isSubmitting || !isFormValid()"
+              (clicked)="onSubmit()"
+            >
+              {{ isSubmitting ? 'Sending...' : 'Send Message →' }}
+            </app-button>
+  
+          </form>
+        }
+  
+      </div>
+    </div>
+  </div>

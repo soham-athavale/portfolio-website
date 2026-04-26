@@ -1,0 +1,122 @@
+.timeline-item {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+  }
+  
+  .timeline-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 0.35rem;
+  }
+  
+  .marker-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #7c3aed;
+    border: 3px solid rgba(124,58,237,0.3);
+    box-shadow: 0 0 12px rgba(124,58,237,0.5);
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  
+  .marker-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, rgba(124,58,237,0.6), rgba(124,58,237,0.1));
+    margin-top: 6px;
+    min-height: 40px;
+  }
+  
+  .timeline-content {
+    flex: 1;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  
+  .timeline-content:hover {
+    border-color: rgba(124,58,237,0.35);
+    background: rgba(124,58,237,0.06);
+    transform: translateX(4px);
+  }
+  
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .role {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 0.2rem;
+  }
+  
+  .company {
+    font-size: 0.9rem;
+    color: #7c3aed;
+    font-weight: 600;
+  }
+  
+  .duration {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(124,58,237,0.15);
+    color: #a78bfa;
+    border-radius: 20px;
+    border: 1px solid rgba(124,58,237,0.25);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  
+  .points-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  
+  .point {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+  
+  .point-bullet {
+    color: #7c3aed;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    margin-top: 0.1rem;
+  }
+  
+  .tech-used {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  
+  .tech-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    background: rgba(79,70,229,0.15);
+    color: #818cf8;
+    border: 1px solid rgba(79,70,229,0.25);
+    border-radius: 20px;
+  }

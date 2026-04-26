@@ -1,0 +1,90 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+  }
+  
+  /* Sizes */
+  .btn-sm  { padding: 0.4rem 1rem;   font-size: 0.8rem;  }
+  .btn-md  { padding: 0.65rem 1.5rem; font-size: 0.9rem; }
+  .btn-lg  { padding: 0.85rem 2rem;  font-size: 1rem;    }
+  
+  /* Full Width */
+  .btn-full { width: 100%; }
+  
+  /* Primary */
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(124, 58, 237, 0.5);
+  }
+  
+  /* Secondary */
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+  
+  /* Outline */
+  .btn-outline {
+    background: transparent;
+    color: #7c3aed;
+    border: 2px solid #7c3aed;
+  }
+  .btn-outline:hover {
+    background: #7c3aed;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  
+  /* Ghost */
+  .btn-ghost {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+  }
+  .btn-ghost:hover {
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.1);
+  }
+  
+  /* Disabled */
+  .btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  
+  /* Ripple shimmer */
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+  .btn:hover::after {
+    transform: translateX(100%);
+  }

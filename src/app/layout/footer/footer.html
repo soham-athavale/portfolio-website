@@ -1,0 +1,89 @@
+<footer class="footer">
+
+    <!-- Back to top -->
+    <button class="back-to-top" (click)="scrollToTop()" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  
+    <div class="footer-container">
+  
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo" (click)="navigateTo('home')">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-name">Soham</span>
+          <span class="logo-bracket">/&gt;</span>
+        </div>
+        <p class="footer-tagline">
+          Software Engineer crafting scalable web applications<br />
+          with Angular, Cloud & modern DevOps.
+        </p>
+        <div class="footer-socials">
+          <app-social-icon
+            platform="github"
+            [url]="githubUrl"
+            size="md"
+            (click)="onSocialClick('github')"
+          />
+          <app-social-icon
+            platform="linkedin"
+            [url]="linkedinUrl"
+            size="md"
+            (click)="onSocialClick('linkedin')"
+          />
+        </div>
+      </div>
+  
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul>
+          @for (link of footerLinks; track link.sectionId) {
+            <li>
+              <button class="footer-link" (click)="navigateTo(link.sectionId)">
+                <span class="link-arrow">→</span>
+                {{ link.label }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+  
+      <!-- Contact & Resume -->
+      <div class="footer-contact">
+        <h4 class="footer-heading">Get In Touch</h4>
+        <p class="contact-email">
+          <a href="mailto:soham@email.com">soham&#64;email.com</a>
+        </p>
+        <p class="footer-location">📍 India</p>
+        <app-button
+          variant="outline"
+          size="sm"
+          [href]="resumeUrl"
+          target="_blank"
+          (clicked)="onResumeClick()"
+        >
+          ↓ Download Resume
+        </app-button>
+      </div>
+  
+    </div>
+  
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="copyright">
+          © {{ currentYear }} <span class="highlight">Soham</span>. All rights reserved.
+        </p>
+        <p class="built-with">
+          Built with <span class="highlight">Angular</span> &amp;
+          <span class="heart">♥</span>
+        </p>
+      </div>
+    </div>
+  
+  </footer>
